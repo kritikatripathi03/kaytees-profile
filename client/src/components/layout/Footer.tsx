@@ -4,13 +4,13 @@ export function Footer() {
   return (
     <footer
       id="contact-footer"
-      className="mt-16 border-t-[3px]"
+      className="border-t-[3px] relative z-10"
       style={{
         backgroundColor: 'var(--bg-nav)',
         borderColor: 'var(--pixel-ink)',
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div className="site-container py-10 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2">
             <h2 className="font-pixel text-sm text-[var(--accent-highlight)]">

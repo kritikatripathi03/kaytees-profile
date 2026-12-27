@@ -3,39 +3,43 @@ import { PixelFrame } from '../ui/PixelFrame.tsx';
 interface HighlightItem {
   badge: string;
   text: string;
+  offset?: boolean;
 }
 
 const HIGHLIGHTS: HighlightItem[] = [
   { badge: 'EXP', text: 'Interned at Amazon and Bosch' },
-  { badge: 'PUB', text: 'Published in Springer (LLMs)' },
+  { badge: 'PUB', text: 'Published in Springer (LLMs)', offset: true },
   { badge: 'AWD', text: 'Pinnacle and SPOT awards' },
-  { badge: 'DSA', text: '500+ LeetCode problems' },
+  { badge: 'DSA', text: '500+ LeetCode problems', offset: true },
 ];
 
 export function HighlightsStrip() {
   return (
-    <section aria-label="Career highlights" className="space-y-4">
-      <h2 className="font-pixel text-xs sm:text-sm uppercase tracking-wider text-[var(--accent-highlight)]">
-        &gt; Highlights
-      </h2>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 className="heading-section text-[var(--text-primary)]">Highlights</h2>
+        <span className="font-pixel text-[0.65rem] uppercase tracking-widest text-[var(--accent-highlight)]">
+          &gt; Snapshot
+        </span>
+      </div>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
         {HIGHLIGHTS.map((item) => (
-          <li key={item.text}>
+          <li key={item.text} className={item.offset ? 'xl:mt-6' : ''}>
             <PixelFrame
               tone="alt"
-              className="h-full p-4 flex flex-col justify-between gap-3 transition-transform duration-150 hover:-translate-y-1"
+              className="h-full p-5 sm:p-6 flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-1"
             >
-              <span className="font-pixel text-[0.65rem] text-[var(--accent-primary)]">
+              <span className="font-pixel text-[0.7rem] text-[var(--accent-primary)]">
                 [{item.badge}]
               </span>
-              <p className="text-sm sm:text-base font-medium leading-snug text-[var(--text-primary)]">
+              <p className="text-base sm:text-lg font-medium leading-snug text-[var(--text-primary)]">
                 {item.text}
               </p>
             </PixelFrame>
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }

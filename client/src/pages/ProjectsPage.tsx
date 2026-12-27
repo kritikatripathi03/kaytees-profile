@@ -1,4 +1,5 @@
 import projectsJson from '../data/projects.json';
+import { SectionBand } from '../components/layout/SectionBand.tsx';
 import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { ProjectItem } from '../types/project.ts';
 import { CodeIcon, ExternalLinkIcon } from '../components/art/PixelIcons.tsx';
@@ -11,8 +12,9 @@ const fallbackProjects: ProjectItem[] = projectsJson;
 
 export function ProjectsPage() {
   const projects = usePortfolioData<ProjectItem[]>('/api/projects', fallbackProjects);
+
   return (
-    <div className="space-y-10">
+    <SectionBand variant="night-sky" ariaLabel="Projects">
       <SectionHeading
         kicker="shipped_builds"
         title="Projects"
@@ -20,18 +22,18 @@ export function ProjectsPage() {
         as="h1"
       />
 
-      <div className="grid gap-10 lg:grid-cols-2">
-        {projects.map((project) => (
+      {/* 1 col mobile -> 2 col tablet/laptop -> 3 col wide desktop with subtle center offset */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 lg:gap-10 items-start">
+        {projects.map((project, index) => (
           <div
             key={project.id}
             className={`transition-transform duration-150 hover:-translate-y-1 ${
-              project.isPlaceholder ? 'opacity-85 lg:col-span-2' : ''
-            }`}
+              project.isPlaceholder ? 'opacity-85' : ''
+            } ${index === 1 ? 'xl:mt-8' : ''}`}
           >
             <PixelLaptop title={project.title} className="h-full">
               <div className="flex flex-col h-full justify-between gap-5">
                 <div className="space-y-3">
-                  {/* Tiny retro screen header bar */}
                   <div
                     className="flex items-center justify-between gap-2 pb-2 border-b-2"
                     style={{ borderColor: 'rgba(255, 255, 255, 0.12)' }}
@@ -57,7 +59,6 @@ export function ProjectsPage() {
                     {project.description}
                   </p>
 
-                  {/* Tech stack tags */}
                   <ul
                     className="flex flex-wrap gap-2 pt-1"
                     aria-label={`${project.title} technologies`}
@@ -70,7 +71,6 @@ export function ProjectsPage() {
                   </ul>
                 </div>
 
-                {/* Live & Code actions (real links when URLs are supplied, visible placeholders otherwise) */}
                 <div
                   className="pt-4 border-t-2 flex flex-wrap items-center gap-3"
                   style={{ borderColor: 'rgba(255, 255, 255, 0.12)' }}
@@ -124,6 +124,6 @@ export function ProjectsPage() {
           </div>
         ))}
       </div>
-    </div>
+    </SectionBand>
   );
 }

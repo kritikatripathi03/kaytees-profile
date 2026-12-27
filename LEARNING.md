@@ -283,3 +283,21 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 11)
 > "I used the native `IntersectionObserver` API with one-shot unobserving and `prefers-reduced-motion` support instead of an animation library, kept SEO/per-route titles dependency-free, and added a pre-paint theme script so returning Night-mode users never see a flash of the wrong palette."
+
+---
+
+## Layout Revision — Full-Bleed Retro World & 12-Column Asymmetric Grids
+
+### Why We Revised the Layout
+- Earlier pages sat inside a narrow centered `max-w-6xl` container with uniform stacked margins, leaving flat margins on wide monitors (`1440px` / `1920px`).
+- Moving to a full-bleed fixed backdrop (`PixelBackdrop`), edge-to-edge themed section bands (`SectionBand`), a fluid `1400px` 12-column `.site-container`, and a two-column hero with `HeroDeskScene` makes the portfolio feel like an intentional pixel-art world rather than a generic template.
+
+### Key Additions (Zero New Libraries)
+1. **`PixelBackdrop`**: Fixed `100vw × 100vh` sky layer behind every page with twinkling stars, sun/moon orb, full-width drifting clouds, and horizon hills.
+2. **`HeroDeskScene`**: Original pixel-art developer desk & laptop SVG illustration in the right hero column (replaces the stacked `SunsetHeroScene` banner).
+3. **`SectionBand`**: Full-bleed `sunset-glow`, `hills` (stepped SVG silhouette edge), `grass` (CSS stepped grass strip), and `night-sky` bands so the environment shifts as you scroll.
+4. **`SideRail`**: Slim fixed left rail strictly above `1280px` (`min-[1281px]:flex`) with vertical route indicators and GitHub/LinkedIn icons; `.site-container` reserves left gutter space so cards never collide.
+5. **`XpProgressBar`**: Fixed 5px reading-progress bar using `transform: scaleX()` inside `requestAnimationFrame`.
+6. **`PixelCursorTrail`**: Plain DOM refs + `requestAnimationFrame` (zero React re-renders per mouse move), disabled on touch devices (`pointer: coarse`) and `prefers-reduced-motion`.
+7. **`ThemeSweepOverlay`**: Plays a CSS sunrise/sunset horizon sweep when toggling themes by keying on `sweepCount` (skipped automatically when reduced motion is enabled).
+8. **Asymmetric 2–3 column grids + `clamp()` typography**: Smooth scaling headings (`.heading-hero`, `.heading-section`) and subtle vertical offsets on select cards across Highlights, About, Education, Experience, Projects, and Skills.

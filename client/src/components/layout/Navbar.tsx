@@ -47,7 +47,7 @@ export function Navbar() {
       }}
     >
       <nav
-        className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4"
+        className="site-container h-16 flex items-center justify-between gap-4"
         aria-label="Primary navigation"
       >
         {/* Brand monogram */}

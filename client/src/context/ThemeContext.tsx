@@ -23,6 +23,8 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  // Incremented only on user clicks so the horizon sweep never fires on initial load.
+  const [sweepCount, setSweepCount] = useState(0);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -35,7 +37,12 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   function toggleTheme() {
     setTheme((current) => (current === 'sunset' ? 'night' : 'sunset'));
+    setSweepCount((count) => count + 1);
   }
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme, sweepCount }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }

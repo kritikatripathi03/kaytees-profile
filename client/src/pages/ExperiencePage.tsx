@@ -1,4 +1,5 @@
 import experienceJson from '../data/experience.json';
+import { SectionBand } from '../components/layout/SectionBand.tsx';
 import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { ExperienceItem } from '../types/experience.ts';
 import { PixelTag } from '../components/ui/PixelTag.tsx';
@@ -8,53 +9,46 @@ import { SectionHeading } from '../components/ui/SectionHeading.tsx';
 
 const fallbackExperience: ExperienceItem[] = experienceJson;
 
+// Asymmetric 12-column spans with subtle offsets while preserving newest-first reading order.
+function getCardPlacement(index: number): string {
+  if (index === 0) return 'lg:col-span-7';
+  if (index === 1) return 'lg:col-span-5 lg:mt-10';
+  return 'lg:col-span-8 lg:col-start-3';
+}
+
 export function ExperiencePage() {
   const experienceItems = usePortfolioData<ExperienceItem[]>('/api/experience', fallbackExperience);
+
   return (
-    <div className="space-y-10">
+    <SectionBand variant="hills" ariaLabel="Work experience">
       <SectionHeading
         kicker="quest_history"
         title="Experience"
-        subtitle="Roles ordered strictly newest-first, from enterprise modernization to cloud pricing pipelines and automotive validation."
+        subtitle="Roles ordered strictly newest-first, from enterprise modernization to automotive validation and cloud pricing pipelines."
         as="h1"
       />
 
-      <ol className="relative pl-8 sm:pl-12 space-y-8" aria-label="Work experience timeline">
-        {/* Vertical pixel timeline rail */}
-        <span
-          aria-hidden="true"
-          className="absolute left-[9px] sm:left-[13px] top-4 bottom-4 w-1"
-          style={{
-            backgroundColor: 'var(--accent-primary)',
-            boxShadow: '2px 0 0 0 var(--pixel-ink)',
-          }}
-        />
-
-        {experienceItems.map((item) => (
-          <li key={item.id} className="relative">
-            {/* Square pixel node — pulsing highlight for the current role */}
-            <span
-              aria-hidden="true"
-              className={`absolute -left-8 sm:-left-12 top-6 w-5 h-5 sm:w-7 sm:h-7 flex items-center justify-center ${
-                item.isCurrent ? 'animate-pixel-float' : ''
-              }`}
-              style={{
-                backgroundColor: item.isCurrent ? 'var(--status-live)' : 'var(--accent-highlight)',
-                boxShadow:
-                  '0 -2px 0 0 var(--pixel-ink), 0 2px 0 0 var(--pixel-ink), -2px 0 0 0 var(--pixel-ink), 2px 0 0 0 var(--pixel-ink)',
-              }}
-            >
-              <span className="block w-2 h-2" style={{ backgroundColor: 'var(--pixel-ink)' }} />
-            </span>
-
+      <ol className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {experienceItems.map((item, index) => (
+          <li key={item.id} className={getCardPlacement(index)}>
             <ScrollReveal>
               <PixelWindow
                 title={`${item.company.toLowerCase().replaceAll(' ', '_')}.log`}
-                bodyClassName="p-5 sm:p-7 space-y-5"
+                bodyClassName="p-6 sm:p-7 space-y-5"
               >
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="inline-block w-3 h-3 shrink-0"
+                        style={{
+                          backgroundColor: item.isCurrent
+                            ? 'var(--status-live)'
+                            : 'var(--accent-highlight)',
+                          boxShadow: '2px 2px 0 0 var(--pixel-ink)',
+                        }}
+                        aria-hidden="true"
+                      />
                       <h2 className="font-pixel text-base sm:text-lg leading-snug text-[var(--text-primary)]">
                         {item.role}
                       </h2>
@@ -76,7 +70,7 @@ export function ExperiencePage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-row md:flex-col flex-wrap gap-2 md:items-end shrink-0">
+                  <div className="flex flex-row sm:flex-col flex-wrap gap-2 sm:items-end shrink-0">
                     <PixelTag label={item.period} accent={item.isCurrent} />
                     {item.location ? <PixelTag label={item.location} /> : null}
                   </div>
@@ -104,6 +98,6 @@ export function ExperiencePage() {
           </li>
         ))}
       </ol>
-    </div>
+    </SectionBand>
   );
 }
