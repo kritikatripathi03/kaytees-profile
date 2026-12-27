@@ -58,3 +58,57 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 1)
 > "I structured the portfolio as a simple monorepo with isolated `client/` and `server/` packages so each deploys independently to Vercel and Render while sharing consistent TypeScript strictness, ESLint rules, and Prettier formatting from the root. I kept the dependency surface intentionally minimal — no UI kits or state managers — to stay fast and deeply understand every layer."
+
+---
+
+## Stage 2 — Design System & Layout Shell
+
+### Key Architectural Decisions
+1. **CSS Custom Properties + `data-theme` attribute for theming**:
+   - Sunset (default) and Night palettes live as CSS variables in `client/src/styles/pixel.css`.
+   - `ThemeContext` toggles `document.documentElement.dataset.theme` between `'sunset'` and `'night'` and persists the choice in `localStorage` inside a `try/catch` (privacy modes can throw on storage access).
+   - Because colors come from CSS variables, every component updates instantaneously without duplicating theme styles in JSX.
+2. **Pure CSS stepped pixel borders (no images or UI kits)**:
+   - Four cardinal `box-shadow` offsets (`0 -3px`, `0 3px`, `-3px 0`, `3px 0`) form authentic notched 8-bit corners, paired with `inset` bevel highlights and a hard unblurred drop shadow.
+   - Zero extra DOM wrappers or raster assets, keeping load time minimal and edges crisp on any DPI.
+3. **Typography balance**:
+   - `Silkscreen` (Google Fonts) is reserved for headings, navigation, buttons, tags, and window headers.
+   - `Space Grotesk` handles body copy so paragraphs stay comfortable and accessible to read.
+4. **Reusable pixel primitives**:
+   - `PixelFrame`, `PixelButton` (discriminated union supporting `<button>`, React Router `<Link>`, or `<a>`), `PixelWindow`, `PixelLaptop` (ready for Stage 7 project cards), `PixelTag`, and `SectionHeading`.
+   - Small original inline SVG icons (`shapeRendering="crispEdges"`) in `PixelIcons.tsx` replace any external icon package.
+5. **Accessibility & motion defaults**:
+   - Sticky navbar highlights the active route via React Router's `NavLink` (with `end` on `/` so Home doesn't stay active on subpages).
+   - Mobile menu uses `aria-expanded`, `aria-controls`, and closes when clicking a link or pressing `Escape`.
+   - Skip-to-content link, `:focus-visible` outline, and `@media (prefers-reduced-motion: reduce)` are built into the base layer from day one.
+6. **Hard-rule check**:
+   - Footer displays only approved contact links (email, GitHub, LinkedIn, LeetCode `[PLACEHOLDER]`) and zero phone numbers.
+
+### TypeScript & React Concepts Introduced
+- **React Context + custom hook (`ThemeContext` + `useTheme`)**: Shares theme state across the tree without prop drilling or Redux; `useTheme` checks for `null` so misuse fails loudly.
+- **Discriminated union (`PixelButtonProps`)**: A single component can render a `<button>`, `<Link>`, or `<a>` while TypeScript guarantees you pass valid props for that mode (e.g., you can't mix `to` and `onClick`).
+- **`Record<Key, Value>`**: Maps small literal unions like `'primary' | 'secondary' | 'ghost'` directly to CSS class names cleanly and exhaustively.
+
+### Interview Talking Point (Stage 2)
+> "I built a zero-library retro pixel design system using CSS custom properties for instant sunset/night theme switching, pure `box-shadow` stepped borders for crisp 8-bit frames without image assets, and a discriminated-union `PixelButton` that renders semantic `<button>`, `<Link>`, or `<a>` elements safely under strict TypeScript."
+
+---
+
+## Stage 3 — Home Page
+
+### Key Architectural Decisions
+1. **Original inline SVG horizon scene (`SunsetHeroScene`)**:
+   - Built with stepped `<rect>` and `<path>` elements using `shapeRendering="crispEdges"` so pixels stay razor-sharp on any screen size without external image files.
+   - Uses `viewBox="0 0 320 120"` with `preserveAspectRatio="xMidYMax slice"`, which anchors the mountain silhouettes to the bottom edge across mobile and widescreen viewports.
+   - Reacts to `useTheme()` to swap between the striped sunset sun and a crescent pixel moon with extra stars.
+   - Marked `aria-hidden="true"` so screen readers skip decorative art.
+2. **Small, focused section components**:
+   - `HomePage` composes `SunsetHeroScene`, the intro `PixelWindow`, `HighlightsStrip`, and `HomeContactBlock` so each file stays readable and easy to evolve.
+3. **Honest placeholders (no invented content or fake actions)**:
+   - "Download Resume" is visibly disabled with `[PLACEHOLDER: resume PDF]` until a PDF is provided.
+   - `HomeContactBlock` links directly to email, GitHub, and LinkedIn, marks LeetCode as `[PLACEHOLDER]`, and clearly notes that the interactive form lands in Stage 10.
+4. **Accessible icon-only buttons**:
+   - GitHub and LinkedIn icon links include both `ariaLabel` and `sr-only` text for screen readers.
+
+### Interview Talking Point (Stage 3)
+> "Instead of shipping heavy hero PNGs or a canvas animation library, I created a lightweight inline SVG pixel-art horizon with `shapeRendering=\"crispEdges\"` and CSS `keyframes` that automatically adapts to the Sunset/Night theme and honors `prefers-reduced-motion`."
