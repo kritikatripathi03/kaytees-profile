@@ -112,3 +112,39 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 3)
 > "Instead of shipping heavy hero PNGs or a canvas animation library, I created a lightweight inline SVG pixel-art horizon with `shapeRendering=\"crispEdges\"` and CSS `keyframes` that automatically adapts to the Sunset/Night theme and honors `prefers-reduced-motion`."
+
+---
+
+## Stage 4 — About Page
+
+### Key Architectural Decisions
+1. **Reusing Stage 2 primitives with zero new CSS**:
+   - `AboutPage` composes `SectionHeading`, `PixelWindow`, `PixelFrame`, `PixelTag`, and `PixelButton` directly—no one-off styles or duplicated components.
+2. **Semantic HTML lists and definition lists**:
+   - Uses `<ul>` for the "Now" items and "Tools I use" chips, and `<dl>/<dt>/<dd>` for the 3-item summary strip (Focus, Research, Honors) so screen readers announce label-value pairs cleanly.
+3. **Honest placeholder marking**:
+   - The 3 example "Now" items from the brief are shown under a visible `[PLACEHOLDER: confirm 3 items]` label until confirmed or customized.
+
+### Interview Talking Point (Stage 4)
+> "Every page reuses the same small set of semantic pixel-art primitives (`PixelWindow`, `PixelFrame`, `PixelTag`, `PixelButton`) rather than repeating CSS, and pairs lists (`<ul>`) with definition lists (`<dl>`) for accessible key-value summaries."
+
+---
+
+## Stage 5 — Education & Milestones Page
+
+### Key Architectural Decisions
+1. **Static JSON fallback schema created early (`client/src/data/education.json`)**:
+   - Separating content from JSX prepares cleanly for Stage 9, where `GET /api/education` returns this exact shape from MongoDB and the JSON file serves as the instant fallback.
+   - `client/src/types/education.ts` defines readable interfaces (`EducationItem`, `PublicationItem`, `AwardItem`, `EducationData`) so TypeScript verifies the JSON shape at compile time.
+2. **Optional fields instead of invented data**:
+   - `authors`, `role`, `date`, and `note` are optional (`?`) so we never fabricate dates for awards or author lists that aren't in the brief.
+   - Publication DOI/Xplore links remain visible `[PLACEHOLDER]` markers until real URLs are provided.
+3. **Pixel "level-up" timeline**:
+   - Uses an ordered list (`<ol>`) with a CSS-drawn vertical rail and square stepped pixel milestone nodes—zero extra graphics or libraries.
+
+### TypeScript Concepts Introduced
+- **Optional properties (`prop?: string`)**: Marks fields that may be omitted on some items (e.g., only the Bosch hackathon award has a year listed) while forcing components to check before rendering.
+- **Static JSON import with type checking**: With `moduleResolution: "bundler"`, Vite lets us import `.json` files directly and assign them to `EducationData` so missing or mistyped fields fail `tsc` immediately.
+
+### Interview Talking Point (Stage 5)
+> "I decoupled portfolio content into typed JSON files matching the planned MongoDB API contract. That keeps the UI components pure and lets me add the Express API and fallback layer in Stage 9 with minimal refactoring."

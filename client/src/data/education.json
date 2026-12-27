@@ -1,0 +1,71 @@
+{
+  "education": [
+    {
+      "degree": "B.Tech, Computer Science and Engineering (AI & ML)",
+      "institution": "Sharda University",
+      "period": "Oct 2021 - Jun 2025",
+      "cgpa": "9.26",
+      "highlight": "Batch topper with a 100% tuition fee waiver for all four years."
+    }
+  ],
+  "publications": [
+    {
+      "id": "springer-1bit-llm-2025",
+      "title": "A Survey on 1-bit Quantized Large Language Models",
+      "authors": "K. Tripathi, D. Malik, A. Akshat, K. Lata",
+      "venue": "Neural Computing and Applications (Springer)",
+      "venueBadge": "Springer",
+      "details": "vol. 37, issue 25, pp. 20823-20878, Sep 2025",
+      "role": "First author",
+      "linkPlaceholder": "[PLACEHOLDER: DOI link]"
+    },
+    {
+      "id": "ieee-voting-biometrics-2023",
+      "title": "Enhancing the Security of Online Voting System Using Defined Biometrics",
+      "venue": "IEEE TESMET 2023, IEEE Xplore",
+      "venueBadge": "IEEE Xplore",
+      "details": "2023",
+      "linkPlaceholder": "[PLACEHOLDER: link]"
+    }
+  ],
+  "awards": [
+    {
+      "id": "pinnacle-sopra",
+      "badge": "AWARD",
+      "title": "Pinnacle Award",
+      "organization": "Sopra Steria"
+    },
+    {
+      "id": "spot-sopra",
+      "badge": "AWARD",
+      "title": "SPOT Award",
+      "organization": "Sopra Steria"
+    },
+    {
+      "id": "spot-team-sopra",
+      "badge": "TEAM",
+      "title": "SPOT Team Award",
+      "organization": "Sopra Steria"
+    },
+    {
+      "id": "team-excellence-sopra",
+      "badge": "TEAM",
+      "title": "Team Excellence Award, Customer's Delight",
+      "organization": "Sopra Steria"
+    },
+    {
+      "id": "bosch-autovisionx-2024",
+      "badge": "1ST PRIZE",
+      "title": "Bosch AutoVisionX Hackathon 2024",
+      "organization": "Bosch",
+      "date": "2024"
+    },
+    {
+      "id": "google-we-scholar",
+      "badge": "SCHOLAR",
+      "title": "Google Women Engineers Program Scholar",
+      "organization": "TalentSprint and Google",
+      "note": "Top 250 of 30,000+"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/layout/Layout.tsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
+import { AboutPage } from './pages/AboutPage.tsx';
+import { EducationPage } from './pages/EducationPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { StagePlaceholder } from './pages/StagePlaceholder.tsx';
 
@@ -11,26 +13,8 @@ function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route
-              path="/about"
-              element={
-                <StagePlaceholder
-                  title="About"
-                  stageLabel="Stage 4"
-                  description="Bio, Now panel, and Tools I use."
-                />
-              }
-            />
-            <Route
-              path="/education"
-              element={
-                <StagePlaceholder
-                  title="Education & Milestones"
-                  stageLabel="Stage 5"
-                  description="Degree, publications, awards, and pixel level-up timeline."
-                />
-              }
-            />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/education" element={<EducationPage />} />
             <Route
               path="/experience"
               element={
