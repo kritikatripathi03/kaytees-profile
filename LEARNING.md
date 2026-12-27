@@ -184,3 +184,18 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 7)
 > "Each project card renders inside a reusable CSS-only pixel-laptop frame driven by typed JSON data. Link buttons automatically upgrade from disabled placeholders to safe external links once real URLs come back from the API."
+
+---
+
+## Stage 8 — Skills Page
+
+### Key Architectural Decisions
+1. **Pixel "inventory" panels**:
+   - All 7 skill groups (`Languages`, `Frontend`, `Backend`, `Databases`, `Cloud and DevOps`, `AI/ML`, `Fundamentals`) render as `PixelWindow` panels with `PixelTag` inventory chips and per-category counts.
+2. **Derived totals instead of hardcoded numbers**:
+   - Category and total skill counts are computed directly with `Array.prototype.reduce` from `skills.json`, so adding or removing a skill from MongoDB in Stage 9 keeps the summary accurate automatically.
+3. **Complete static JSON fallback layer**:
+   - With `education.json`, `experience.json`, `projects.json`, and `skills.json` all matching their future API routes, Stage 9 can drop in the Express + Mongoose backend and hook up fetching cleanly.
+
+### Interview Talking Point (Stage 8)
+> "Now all four data-driven pages share the exact typed JSON schema that the Express/MongoDB backend will return in Stage 9. Even counts in the UI are derived directly from the data instead of hardcoded."

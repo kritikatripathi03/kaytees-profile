@@ -1,0 +1,42 @@
+[
+  {
+    "id": "languages",
+    "category": "Languages",
+    "items": ["JavaScript", "TypeScript", "C++", "Python", "SQL", "Java", "C#"]
+  },
+  {
+    "id": "frontend",
+    "category": "Frontend",
+    "items": ["React.js", "Tailwind CSS", "HTML/CSS"]
+  },
+  {
+    "id": "backend",
+    "category": "Backend",
+    "items": ["Node.js", "Express.js", "REST APIs", ".NET Core"]
+  },
+  {
+    "id": "databases",
+    "category": "Databases",
+    "items": ["MongoDB", "PostgreSQL", "SQL Server"]
+  },
+  {
+    "id": "cloud-devops",
+    "category": "Cloud and DevOps",
+    "items": ["AWS (S3, DynamoDB, ECS)", "Docker", "GitHub Actions (CI/CD)", "Git"]
+  },
+  {
+    "id": "ai-ml",
+    "category": "AI/ML",
+    "items": ["PyTorch", "Hugging Face Transformers", "NLP", "LLMs", "Quantization"]
+  },
+  {
+    "id": "fundamentals",
+    "category": "Fundamentals",
+    "items": [
+      "Data Structures and Algorithms",
+      "OOP",
+      "Low-Level Design",
+      "Unit and Automation Testing"
+    ]
+  }
+]

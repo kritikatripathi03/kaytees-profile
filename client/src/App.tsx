@@ -6,6 +6,7 @@ import { EducationPage } from './pages/EducationPage.tsx';
 import { ExperiencePage } from './pages/ExperiencePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { ProjectsPage } from './pages/ProjectsPage.tsx';
+import { SkillsPage } from './pages/SkillsPage.tsx';
 import { StagePlaceholder } from './pages/StagePlaceholder.tsx';
 
 function App() {
@@ -19,16 +20,7 @@ function App() {
             <Route path="/education" element={<EducationPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
-            <Route
-              path="/skills"
-              element={
-                <StagePlaceholder
-                  title="Skills"
-                  stageLabel="Stage 8"
-                  description="Grouped pixel inventory chips."
-                />
-              }
-            />
+            <Route path="/skills" element={<SkillsPage />} />
             <Route
               path="*"
               element={
