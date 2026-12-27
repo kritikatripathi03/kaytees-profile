@@ -3,6 +3,7 @@ import { Layout } from './components/layout/Layout.tsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { EducationPage } from './pages/EducationPage.tsx';
+import { ExperiencePage } from './pages/ExperiencePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { StagePlaceholder } from './pages/StagePlaceholder.tsx';
 
@@ -15,16 +16,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/education" element={<EducationPage />} />
-            <Route
-              path="/experience"
-              element={
-                <StagePlaceholder
-                  title="Experience"
-                  stageLabel="Stage 6"
-                  description="Timeline ordered strictly newest-first."
-                />
-              }
-            />
+            <Route path="/experience" element={<ExperiencePage />} />
             <Route
               path="/projects"
               element={

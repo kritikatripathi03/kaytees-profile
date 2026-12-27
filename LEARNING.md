@@ -148,3 +148,21 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 5)
 > "I decoupled portfolio content into typed JSON files matching the planned MongoDB API contract. That keeps the UI components pure and lets me add the Express API and fallback layer in Stage 9 with minimal refactoring."
+
+---
+
+## Stage 6 — Experience Page
+
+### Key Architectural Decisions
+1. **Strictly newest-first chronological order**:
+   - Sopra Steria (`Aug 2025 - Present`) → Bosch Global Software Technologies (`Jan 2025 - Apr 2025`) → Amazon (`May 2024 - Jul 2024`), correcting the original numbered order in the brief per confirmation.
+2. **Typed JSON fallback matching future API (`client/src/data/experience.json`)**:
+   - `client/src/types/experience.ts` defines a clean `ExperienceItem` interface with optional `location` and `isCurrent` flags.
+   - Stage 9 will serve this same structure from `GET /api/experience` with `experience.json` as the cold-start fallback.
+3. **Hard-rule audit**:
+   - Zero client names, internal system names, notice period, salary, job-search status, or phone numbers.
+4. **Consistent pixel timeline pattern**:
+   - Reuses the vertical CSS pixel rail and `PixelWindow` cards inside an accessible `<ol>`, with a distinct `--status-live` node and `Current` badge on Sopra Steria.
+
+### Interview Talking Point (Stage 6)
+> "I ordered the experience timeline strictly newest-first, isolated the entries in a typed JSON file matching the MongoDB schema shape, and kept optional metadata like `location` and `isCurrent` clean so UI components stay declarative."
