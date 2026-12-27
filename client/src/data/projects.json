@@ -1,0 +1,39 @@
+[
+  {
+    "id": "fabery-collections",
+    "title": "FABERY Collections",
+    "screenLabel": "fabery_collections.app",
+    "description": "Full-stack e-commerce app with product catalog, cart, wishlist and order management. RESTful API in Node.js and Express with JWT auth and five Mongoose models; orders snapshot the price at purchase time. React and Tailwind frontend. Dockerized, CI with GitHub Actions, deployed on Vercel and Render.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "Tailwind CSS",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "livePlaceholder": "[PLACEHOLDER: live]",
+    "repoPlaceholder": "[PLACEHOLDER: repo]"
+  },
+  {
+    "id": "hindi-1bit-llm",
+    "title": "1-bit LLM for Hindi",
+    "screenLabel": "hindi_1bit_llm.py",
+    "description": "A Hindi-language LLM with 1-bit weight quantization, cutting memory use by 2.5x so it can run on low-resource hardware. Perplexity of 12 (100M model) and 42 (1B model).",
+    "tags": ["Python", "PyTorch", "Hugging Face Transformers [confirm]"],
+    "repoPlaceholder": "[PLACEHOLDER: repo]"
+  },
+  {
+    "id": "project-slot-3",
+    "title": "[PLACEHOLDER: Optional third project]",
+    "screenLabel": "slot_03.empty",
+    "description": "[PLACEHOLDER: Add a third live project description, tech tags, and links here—or remove this card if not needed.]",
+    "tags": ["[PLACEHOLDER: tech tag]"],
+    "livePlaceholder": "[PLACEHOLDER: live]",
+    "repoPlaceholder": "[PLACEHOLDER: repo]",
+    "isPlaceholder": true
+  }
+]

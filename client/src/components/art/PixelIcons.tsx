@@ -175,3 +175,25 @@ export function DownloadIcon({ className = 'w-4 h-4' }: IconProps) {
     </svg>
   );
 }
+
+export function ExternalLinkIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+    >
+      <rect x="9" y="2" width="5" height="2" />
+      <rect x="12" y="4" width="2" height="3" />
+      <rect x="10" y="4" width="2" height="2" />
+      <rect x="8" y="6" width="2" height="2" />
+      <rect x="6" y="8" width="2" height="2" />
+      <rect x="2" y="4" width="5" height="2" />
+      <rect x="2" y="6" width="2" height="8" />
+      <rect x="4" y="12" width="8" height="2" />
+      <rect x="10" y="9" width="2" height="3" />
+    </svg>
+  );
+}

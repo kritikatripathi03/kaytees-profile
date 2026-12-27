@@ -5,6 +5,7 @@ import { AboutPage } from './pages/AboutPage.tsx';
 import { EducationPage } from './pages/EducationPage.tsx';
 import { ExperiencePage } from './pages/ExperiencePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
+import { ProjectsPage } from './pages/ProjectsPage.tsx';
 import { StagePlaceholder } from './pages/StagePlaceholder.tsx';
 
 function App() {
@@ -17,16 +18,7 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/education" element={<EducationPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
-            <Route
-              path="/projects"
-              element={
-                <StagePlaceholder
-                  title="Projects"
-                  stageLabel="Stage 7"
-                  description="Project cards framed inside pixel laptops."
-                />
-              }
-            />
+            <Route path="/projects" element={<ProjectsPage />} />
             <Route
               path="/skills"
               element={

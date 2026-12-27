@@ -166,3 +166,21 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 6)
 > "I ordered the experience timeline strictly newest-first, isolated the entries in a typed JSON file matching the MongoDB schema shape, and kept optional metadata like `location` and `isCurrent` clean so UI components stay declarative."
+
+---
+
+## Stage 7 — Projects Page
+
+### Key Architectural Decisions
+1. **Pixel-laptop showcase (`PixelLaptop`)**:
+   - Every project sits inside the reusable CSS-only laptop frame created in Stage 2 (bezel, pixel webcam dot, dark screen interior, stepped keyboard base).
+   - A 2-column desktop grid keeps the screen interior spacious so descriptions and tech tags remain readable without cramped wrapping.
+2. **Progressive links with visible placeholders**:
+   - Each card checks `liveUrl` / `repoUrl`. When a URL is present, `PixelButton` renders a real `<a target="_blank" rel="noopener noreferrer">`. Until then, it renders a disabled button beside the visible `[PLACEHOLDER]` label so there are never broken `#` links.
+3. **All 3 project slots kept**:
+   - Per approval, FABERY Collections, 1-bit LLM for Hindi (keeping `Hugging Face Transformers [confirm]`), and the optional 3rd slot (visibly flagged `Empty Slot` with `[PLACEHOLDER]` text) are all rendered from `client/src/data/projects.json`.
+4. **Static JSON ready for Stage 9**:
+   - Matches the planned `GET /api/projects` schema so MongoDB replaces the JSON cleanly while keeping the JSON as a cold-start fallback.
+
+### Interview Talking Point (Stage 7)
+> "Each project card renders inside a reusable CSS-only pixel-laptop frame driven by typed JSON data. Link buttons automatically upgrade from disabled placeholders to safe external links once real URLs come back from the API."
