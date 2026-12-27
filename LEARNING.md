@@ -199,3 +199,39 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 8)
 > "Now all four data-driven pages share the exact typed JSON schema that the Express/MongoDB backend will return in Stage 9. Even counts in the UI are derived directly from the data instead of hardcoded."
+
+---
+
+## Stage 9 — Backend API, Mongoose Models, Seed Script & Cold-Start Fallback
+
+### Key Architectural Decisions
+1. **Patched dependency audit before writing backend code**:
+   - Upgraded `mongoose` (`8.x` → `9.x`) and `zod` (`3.x` → `4.x`) after `npm audit` flagged 2 critical (`mongodb` driver) and 1 high (`zod`) advisories. Both `client/` and `server/` now report **0 vulnerabilities**.
+2. **Environment validation with Zod (`server/src/config/env.ts`)**:
+   - Parses `PORT`, `NODE_ENV`, `MONGODB_URI`, and `CLIENT_ORIGIN` once at startup so invalid config fails immediately with a clear error instead of crashing mid-request.
+3. **Security baseline (`helmet`, strict `cors` allowlist, payload cap)**:
+   - `helmet()` attaches protective HTTP headers automatically.
+   - `cors` allows only explicit comma-separated origins from `CLIENT_ORIGIN` (no wildcard `*`) while still permitting non-browser requests without an `Origin` header (`curl`, health checks).
+   - `express.json({ limit: '10kb' })` caps request body size.
+   - `app.set('trust proxy', 1)` prepares accurate client-IP reading behind Render/Vercel proxies for Stage 10 rate limiting.
+4. **Deterministic Mongoose models & idempotent seed script**:
+   - `Project`, `Experience`, and `SkillGroup` store an explicit `order` field so MongoDB queries return exact ordering (`.sort({ order: 1 })`) and strip `_id`/`order` from the API response.
+   - `EducationProfile` stores the single `{ education, publications, awards }` record matching `education.json`.
+   - `server/src/scripts/seed.ts` clears and re-inserts the portfolio collections so re-running `npm --prefix server run seed` never duplicates records.
+5. **Why the client ships static JSON as a cold-start fallback**:
+   - Free-tier API hosts (like Render) spin down when idle and can take 20–50 seconds to wake up.
+   - `usePortfolioData<T>(endpoint, fallback)` renders the bundled JSON immediately (zero blank screen, zero spinner flash) and silently replaces it with live MongoDB data if the API answers within a 4-second `AbortController` timeout.
+   - If the API returns `503` (DB disconnected), errors, times out, or `VITE_API_URL` isn't configured yet, visitors still see the complete portfolio.
+6. **Centralized error handling & graceful DB startup**:
+   - `errorHandler.ts` maps CORS rejections to `403` and hides internal stack traces when `NODE_ENV === 'production'`.
+   - If `MONGODB_URI` is not set yet, `/api/health` still responds (`database: "disconnected"`) and content routes return a clear `503`.
+
+### New Concepts Introduced
+- **Helmet**: Express middleware that sets secure HTTP response headers (e.g., `X-Content-Type-Options: nosniff`, disables `X-Powered-By`).
+- **CORS allowlist**: Browser security check where the server explicitly declares which frontend origins may read API responses.
+- **Zod**: Runtime schema validator—unlike TypeScript (which vanishes at runtime), Zod checks real incoming data like env vars and request bodies.
+- **Basic TypeScript generic (`<T>`)**: Lets `usePortfolioData<T>(endpoint, fallback)` preserve each page's exact data type (`ProjectItem[]`, `EducationData`, etc.) without duplicating the hook or falling back to `any`.
+- **`AbortController`**: Built-in browser API that cancels slow `fetch` requests cleanly after a timeout or when a component unmounts.
+
+### Interview Talking Point (Stage 9)
+> "Free-tier backends cold-start, so I designed the portfolio with progressive hydration from static JSON: the React app renders immediately from bundled typed JSON matching the MongoDB contract, fetches fresh data with an `AbortController` timeout, and gracefully keeps the fallback if the API is asleep or returns `503`."

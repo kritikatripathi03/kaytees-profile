@@ -1,14 +1,15 @@
 import educationJson from '../data/education.json';
+import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { EducationData } from '../types/education.ts';
 import { PixelFrame } from '../components/ui/PixelFrame.tsx';
 import { PixelTag } from '../components/ui/PixelTag.tsx';
 import { PixelWindow } from '../components/ui/PixelWindow.tsx';
 import { SectionHeading } from '../components/ui/SectionHeading.tsx';
 
-// Typed view of the static JSON fallback (API data replaces this in Stage 9).
-const educationData: EducationData = educationJson;
+const fallbackEducation: EducationData = educationJson;
 
 export function EducationPage() {
+  const educationData = usePortfolioData<EducationData>('/api/education', fallbackEducation);
   return (
     <div className="space-y-12">
       <SectionHeading

@@ -1,14 +1,15 @@
 import skillsJson from '../data/skills.json';
+import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { SkillGroup } from '../types/skill.ts';
 import { PixelFrame } from '../components/ui/PixelFrame.tsx';
 import { PixelTag } from '../components/ui/PixelTag.tsx';
 import { PixelWindow } from '../components/ui/PixelWindow.tsx';
 import { SectionHeading } from '../components/ui/SectionHeading.tsx';
 
-// Typed view of the static JSON fallback (API data replaces this in Stage 9).
-const skillGroups: SkillGroup[] = skillsJson;
+const fallbackSkills: SkillGroup[] = skillsJson;
 
 export function SkillsPage() {
+  const skillGroups = usePortfolioData<SkillGroup[]>('/api/skills', fallbackSkills);
   const totalSkills = skillGroups.reduce((sum, group) => sum + group.items.length, 0);
 
   return (

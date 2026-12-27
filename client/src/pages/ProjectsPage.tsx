@@ -1,4 +1,5 @@
 import projectsJson from '../data/projects.json';
+import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { ProjectItem } from '../types/project.ts';
 import { CodeIcon, ExternalLinkIcon } from '../components/art/PixelIcons.tsx';
 import { PixelButton } from '../components/ui/PixelButton.tsx';
@@ -6,10 +7,10 @@ import { PixelLaptop } from '../components/ui/PixelLaptop.tsx';
 import { PixelTag } from '../components/ui/PixelTag.tsx';
 import { SectionHeading } from '../components/ui/SectionHeading.tsx';
 
-// Typed view of the static JSON fallback (API data replaces this in Stage 9).
-const projects: ProjectItem[] = projectsJson;
+const fallbackProjects: ProjectItem[] = projectsJson;
 
 export function ProjectsPage() {
+  const projects = usePortfolioData<ProjectItem[]>('/api/projects', fallbackProjects);
   return (
     <div className="space-y-10">
       <SectionHeading

@@ -1,13 +1,14 @@
 import experienceJson from '../data/experience.json';
+import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { ExperienceItem } from '../types/experience.ts';
 import { PixelTag } from '../components/ui/PixelTag.tsx';
 import { PixelWindow } from '../components/ui/PixelWindow.tsx';
 import { SectionHeading } from '../components/ui/SectionHeading.tsx';
 
-// Typed view of the static JSON fallback (API data replaces this in Stage 9).
-const experienceItems: ExperienceItem[] = experienceJson;
+const fallbackExperience: ExperienceItem[] = experienceJson;
 
 export function ExperiencePage() {
+  const experienceItems = usePortfolioData<ExperienceItem[]>('/api/experience', fallbackExperience);
   return (
     <div className="space-y-10">
       <SectionHeading
