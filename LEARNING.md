@@ -235,3 +235,25 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 9)
 > "Free-tier backends cold-start, so I designed the portfolio with progressive hydration from static JSON: the React app renders immediately from bundled typed JSON matching the MongoDB contract, fetches fresh data with an `AbortController` timeout, and gracefully keeps the fallback if the API is asleep or returns `503`."
+
+---
+
+## Stage 10 — Contact Form, Validation, Rate Limiting & Storage
+
+### Key Architectural Decisions
+1. **Defense in depth on `POST /api/contact`**:
+   - **Rate limit first (`express-rate-limit`)**: 5 requests per IP per 15-minute window runs *before* validation and database writes, keeping spam floods cheap.
+   - **Zod schema + sanitization**: Strips ASCII control characters (preserving `\n` only in `message`), trims whitespace, collapses repeated spaces in `name`, lowercases `email`, and enforces strict length bounds (`name` 2–100, `email` ≤254, `message` 10–2000).
+   - **Structured error responses**: Validation failures return `400` with a `fieldErrors` map; rate-limit hits return `429`; disconnected DB returns `503` with a direct email fallback; valid inserts return `201 Created` without leaking internal `_id`.
+2. **Accessible React form (`ContactForm`)**:
+   - Uses `noValidate` so our custom inline error messages render consistently across browsers (and match the server's Zod rules).
+   - Pairs `<label htmlFor>`, `aria-invalid`, `aria-describedby`, `role="status"` (success), and `role="alert"` (error) for screen-reader accessibility.
+   - Never fakes success when `VITE_API_URL` is missing or the backend is unreachable—always points visitors to `kritika.tripathi03@gmail.com`.
+
+### New Concepts Introduced
+- **Rate limiting (`express-rate-limit`)**: Protects public endpoints from spam/brute force by capping how many requests one IP can make in a rolling window (`429 Too Many Requests`). Relies on `app.set('trust proxy', 1)` behind Render/Vercel proxies.
+- **Input sanitization**: Cleans untrusted strings (removing control characters, trimming whitespace, normalizing email case) before validation and storage. Combined with Mongoose's typed schema and React's automatic output escaping, this keeps storage and rendering safe without adding extra dependencies.
+- **Live regions (`role="status"` / `role="alert"`)**: Announce form submission outcomes dynamically to screen readers without forcing focus jumps.
+
+### Interview Talking Point (Stage 10)
+> "I layered `POST /api/contact` in order of cost: `express-rate-limit` blocks abusive IPs before parsing or DB access, Zod validates and sanitizes the payload into explicit field errors, Mongoose persists only schema-approved fields, and the React form surfaces clear `400`/`429`/`503` states while keeping direct email as a fallback."

@@ -288,6 +288,41 @@ body {
   color: var(--accent-highlight);
 }
 
+/* Pixel-styled form inputs */
+.pixel-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-screen);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  box-shadow:
+    0 -2px 0 0 var(--pixel-ink),
+    0 2px 0 0 var(--pixel-ink),
+    -2px 0 0 0 var(--pixel-ink),
+    2px 0 0 0 var(--pixel-ink),
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+.pixel-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.pixel-input:focus-visible {
+  outline: 3px solid var(--accent-highlight);
+  outline-offset: 2px;
+}
+
+.pixel-input-error {
+  box-shadow:
+    0 -2px 0 0 var(--status-danger),
+    0 2px 0 0 var(--status-danger),
+    -2px 0 0 0 var(--status-danger),
+    2px 0 0 0 var(--status-danger),
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.35);
+}
+
 /* Pixel-laptop frame used for Project cards */
 .pixel-laptop-lid {
   background-color: #3a2b52;

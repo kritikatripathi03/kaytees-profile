@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { connectDatabase } from './config/db.js';
 import { allowedOrigins, env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { contactRouter } from './routes/contact.js';
 import { healthRouter } from './routes/health.js';
 import { portfolioRouter } from './routes/portfolio.js';
 
@@ -35,6 +36,7 @@ app.use(
 app.use(express.json({ limit: '10kb' }));
 
 app.use('/api/health', healthRouter);
+app.use('/api/contact', contactRouter);
 app.use('/api', portfolioRouter);
 
 app.use(notFoundHandler);
