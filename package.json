@@ -1,0 +1,15 @@
+{
+  "name": "kaytees-profile",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Personal portfolio monorepo (MERN stack with TypeScript, retro pixel-art sunset theme)",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "typecheck": "npm --prefix client run typecheck && npm --prefix server run typecheck",
+    "lint": "npm --prefix client run lint && npm --prefix server run lint",
+    "format": "npm --prefix client run format && npm --prefix server run format",
+    "format:check": "npm --prefix client run format:check && npm --prefix server run format:check"
+  }
+}
