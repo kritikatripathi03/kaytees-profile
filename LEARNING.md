@@ -257,3 +257,29 @@ This document grows with every stage of the project. Use it to review **how** th
 
 ### Interview Talking Point (Stage 10)
 > "I layered `POST /api/contact` in order of cost: `express-rate-limit` blocks abusive IPs before parsing or DB access, Zod validates and sanitizes the payload into explicit field errors, Mongoose persists only schema-approved fields, and the React form surfaces clear `400`/`429`/`503` states while keeping direct email as a fallback."
+
+---
+
+## Stage 11 — Polish (Animations, Accessibility, SEO & 404)
+
+### Key Architectural Decisions
+1. **Subtle scroll-reveal with `IntersectionObserver` (`useScrollReveal` + `ScrollReveal`)**:
+   - Watches elements entering the viewport (`threshold: 0.12`), flips `isVisible` to `true`, and immediately calls `observer.unobserve()` so content never flickers back out when scrolling up.
+   - Immediately reveals content if `prefers-reduced-motion: reduce` is enabled or if `IntersectionObserver` is unavailable.
+2. **Zero-flash saved theme**:
+   - Added a tiny inline script in `client/index.html` to apply `localStorage`'s saved `'night' | 'sunset'` theme before the browser's first paint, preventing a sunset flash on reload for Night-mode users.
+3. **Per-route document title & scroll-to-top (`RouteEffects`)**:
+   - Uses React Router's `useLocation()` inside `App.tsx` to reset scroll position and update `document.title` on every navigation—zero extra libraries needed.
+4. **SEO, Favicon & Open Graph assets**:
+   - Added original pixel-sunset `client/public/favicon.svg` and `client/public/og-image.svg` (1200×630).
+   - Added Open Graph, Twitter Card, and `theme-color` meta tags in `client/index.html`. (Note: update `og:image` / `twitter:image` to an absolute HTTPS URL—and optionally export a PNG copy for crawlers like LinkedIn/X—after deploying to Vercel.)
+5. **Custom retro pixel 404 page (`NotFoundPage`)**:
+   - Original inline pixel-art broken-screen SVG with clear CTAs back to `/` and `/projects`.
+   - Removed the temporary Stage 2 `StagePlaceholder.tsx` file now that every route is complete.
+
+### New Concepts Introduced
+- **`IntersectionObserver`**: Browser API that efficiently notifies your code when an element enters or leaves the viewport—much faster and cleaner than attaching heavy `window.scroll` listeners.
+- **Open Graph (`og:*`) meta tags**: Metadata read by social apps (LinkedIn, Slack, WhatsApp, X) to render rich link preview cards with title, description, and image.
+
+### Interview Talking Point (Stage 11)
+> "I used the native `IntersectionObserver` API with one-shot unobserving and `prefers-reduced-motion` support instead of an animation library, kept SEO/per-route titles dependency-free, and added a pre-paint theme script so returning Night-mode users never see a flash of the wrong palette."

@@ -415,10 +415,29 @@ body {
   animation: pixel-blink 1s steps(1, end) infinite;
 }
 
+/* Scroll-reveal transition paired with IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 380ms ease,
+    transform 380ms ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Honor OS reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 
   *,

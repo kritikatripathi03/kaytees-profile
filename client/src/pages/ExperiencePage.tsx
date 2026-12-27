@@ -3,6 +3,7 @@ import { usePortfolioData } from '../hooks/usePortfolioData.ts';
 import type { ExperienceItem } from '../types/experience.ts';
 import { PixelTag } from '../components/ui/PixelTag.tsx';
 import { PixelWindow } from '../components/ui/PixelWindow.tsx';
+import { ScrollReveal } from '../components/ui/ScrollReveal.tsx';
 import { SectionHeading } from '../components/ui/SectionHeading.tsx';
 
 const fallbackExperience: ExperienceItem[] = experienceJson;
@@ -46,58 +47,60 @@ export function ExperiencePage() {
               <span className="block w-2 h-2" style={{ backgroundColor: 'var(--pixel-ink)' }} />
             </span>
 
-            <PixelWindow
-              title={`${item.company.toLowerCase().replaceAll(' ', '_')}.log`}
-              bodyClassName="p-5 sm:p-7 space-y-5"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-pixel text-base sm:text-lg leading-snug text-[var(--text-primary)]">
-                      {item.role}
-                    </h2>
-                    {item.isCurrent ? (
-                      <span
-                        className="font-pixel text-[0.58rem] px-2 py-0.5 uppercase"
-                        style={{
-                          backgroundColor: 'var(--status-live)',
-                          color: 'var(--pixel-ink)',
-                          boxShadow: '2px 2px 0 0 var(--pixel-ink)',
-                        }}
-                      >
-                        Current
-                      </span>
-                    ) : null}
+            <ScrollReveal>
+              <PixelWindow
+                title={`${item.company.toLowerCase().replaceAll(' ', '_')}.log`}
+                bodyClassName="p-5 sm:p-7 space-y-5"
+              >
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="font-pixel text-base sm:text-lg leading-snug text-[var(--text-primary)]">
+                        {item.role}
+                      </h2>
+                      {item.isCurrent ? (
+                        <span
+                          className="font-pixel text-[0.58rem] px-2 py-0.5 uppercase"
+                          style={{
+                            backgroundColor: 'var(--status-live)',
+                            color: 'var(--pixel-ink)',
+                            boxShadow: '2px 2px 0 0 var(--pixel-ink)',
+                          }}
+                        >
+                          Current
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="text-base sm:text-lg font-medium text-[var(--accent-primary)]">
+                      {item.company}
+                    </p>
                   </div>
-                  <p className="text-base sm:text-lg font-medium text-[var(--accent-primary)]">
-                    {item.company}
-                  </p>
+
+                  <div className="flex flex-row md:flex-col flex-wrap gap-2 md:items-end shrink-0">
+                    <PixelTag label={item.period} accent={item.isCurrent} />
+                    {item.location ? <PixelTag label={item.location} /> : null}
+                  </div>
                 </div>
 
-                <div className="flex flex-row md:flex-col flex-wrap gap-2 md:items-end shrink-0">
-                  <PixelTag label={item.period} accent={item.isCurrent} />
-                  {item.location ? <PixelTag label={item.location} /> : null}
-                </div>
-              </div>
-
-              <ul className="space-y-3">
-                {item.highlights.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span
-                      className="inline-block w-2 h-2 mt-2 shrink-0"
-                      style={{
-                        backgroundColor: 'var(--accent-highlight)',
-                        boxShadow: '1px 1px 0 0 var(--pixel-ink)',
-                      }}
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </PixelWindow>
+                <ul className="space-y-3">
+                  {item.highlights.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <span
+                        className="inline-block w-2 h-2 mt-2 shrink-0"
+                        style={{
+                          backgroundColor: 'var(--accent-highlight)',
+                          boxShadow: '1px 1px 0 0 var(--pixel-ink)',
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </PixelWindow>
+            </ScrollReveal>
           </li>
         ))}
       </ol>

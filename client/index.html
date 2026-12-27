@@ -3,10 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1b102e" />
     <meta
       name="description"
       content="Kritika Tripathi — Software Engineer (Backend & Full-Stack). Retro pixel-art portfolio built with React, TypeScript, Node.js, Express, and MongoDB."
     />
+
+    <!-- Open Graph / social preview metadata (update og:url & og:image to full HTTPS URL after Vercel deploy) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kritika Tripathi | Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend & Full-Stack Engineer building with React, TypeScript, Node.js, SQL, Docker, and AI coding agents."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kritika Tripathi | Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="I turn complex problems into clean, working products."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +33,18 @@
       rel="stylesheet"
     />
     <title>Kritika Tripathi | Software Engineer</title>
+
+    <!-- Apply saved theme before first paint to prevent a sunset flash in Night mode -->
+    <script>
+      try {
+        var savedTheme = window.localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'night' || savedTheme === 'sunset') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Ignore storage access errors
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

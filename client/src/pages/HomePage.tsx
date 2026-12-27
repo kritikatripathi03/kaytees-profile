@@ -4,6 +4,7 @@ import { HighlightsStrip } from '../components/home/HighlightsStrip.tsx';
 import { HomeContactBlock } from '../components/home/HomeContactBlock.tsx';
 import { PixelButton } from '../components/ui/PixelButton.tsx';
 import { PixelWindow } from '../components/ui/PixelWindow.tsx';
+import { ScrollReveal } from '../components/ui/ScrollReveal.tsx';
 
 export function HomePage() {
   return (
@@ -82,9 +83,13 @@ export function HomePage() {
         </PixelWindow>
       </section>
 
-      <HighlightsStrip />
+      <ScrollReveal>
+        <HighlightsStrip />
+      </ScrollReveal>
 
-      <HomeContactBlock />
+      <ScrollReveal>
+        <HomeContactBlock />
+      </ScrollReveal>
     </div>
   );
 }
