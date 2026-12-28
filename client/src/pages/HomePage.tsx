@@ -42,20 +42,14 @@ export function HomePage() {
                 View Projects
               </PixelButton>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <PixelButton
-                  type="button"
-                  variant="secondary"
-                  disabled
-                  ariaLabel="Download Resume placeholder — PDF not uploaded yet"
-                >
-                  <DownloadIcon className="w-4 h-4" />
-                  <span>Download Resume</span>
-                </PixelButton>
-                <span className="font-pixel text-[0.6rem] text-[var(--status-warn)]">
-                  [PLACEHOLDER: resume PDF]
-                </span>
-              </div>
+              <PixelButton
+                href="/Kritika_Tripathi_Resume_Dec_2026.pdf"
+                download="Kritika_Tripathi_Resume_Dec_2026.pdf"
+                variant="secondary"
+              >
+                <DownloadIcon className="w-4 h-4" />
+                <span>Download Resume</span>
+              </PixelButton>
             </div>
 
             <div className="flex items-center gap-3 pt-1">

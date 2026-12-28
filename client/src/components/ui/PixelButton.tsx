@@ -28,7 +28,7 @@ interface ExternalLinkProps extends PixelButtonBaseProps {
   href: string;
   target?: string;
   rel?: string;
-  download?: boolean;
+  download?: boolean | string;
   to?: never;
   onClick?: never;
 }
