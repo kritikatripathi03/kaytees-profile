@@ -51,10 +51,15 @@ export function HomeContactBlock() {
               <span>LinkedIn</span>
             </PixelButton>
 
-            <span className="pixel-tag" title="LeetCode profile URL pending">
-              <CodeIcon className="w-3.5 h-3.5 mr-1.5 text-[var(--accent-highlight)]" />
-              LeetCode: [PLACEHOLDER]
-            </span>
+            <PixelButton
+              href="https://leetcode.com/u/kritika_tripathi/"
+              target="_blank"
+              variant="secondary"
+              ariaLabel="LeetCode profile (opens in a new tab)"
+            >
+              <CodeIcon className="w-4 h-4" />
+              <span>LeetCode</span>
+            </PixelButton>
           </div>
         </div>
 

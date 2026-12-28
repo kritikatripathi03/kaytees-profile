@@ -53,10 +53,16 @@ export function Footer() {
               <span>LinkedIn</span>
             </a>
 
-            <span className="pixel-tag" title="LeetCode profile URL pending">
-              <CodeIcon className="w-3.5 h-3.5 mr-1.5 text-[var(--accent-highlight)]" />
-              LeetCode: [PLACEHOLDER]
-            </span>
+            <a
+              href="https://leetcode.com/u/kritika_tripathi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-btn pixel-btn-secondary !text-[0.65rem]"
+              aria-label="LeetCode profile (opens in a new tab)"
+            >
+              <CodeIcon className="w-3.5 h-3.5" />
+              <span>LeetCode</span>
+            </a>
           </div>
         </div>
 
