@@ -100,8 +100,16 @@ export const seedEducation = {
       degree: 'B.Tech, Computer Science and Engineering (AI & ML)',
       institution: 'Sharda University',
       period: 'Oct 2021 - Jun 2025',
-      cgpa: '9.26',
+      score: 'CGPA 9.26',
       highlight: 'Batch topper with a 100% tuition fee waiver for all four years.',
+    },
+    {
+      degree: 'Class 12th',
+      institution: 'Delhi Public School, Maruti Kunj',
+      location: 'Haryana, India',
+      period: 'Mar 2018 - Mar 2021',
+      score: '92.2%',
+      highlight: 'Class 10th: 95.8%',
     },
   ],
   publications: [

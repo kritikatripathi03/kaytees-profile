@@ -24,26 +24,37 @@ export function EducationPage() {
           as="h1"
         />
 
-        {educationData.education.map((edu) => (
-          <PixelWindow key={edu.institution} title="degree.dat" bodyClassName="p-6 sm:p-8 lg:p-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-8 space-y-2.5">
-                <h2 className="font-pixel text-base sm:text-xl leading-snug text-[var(--text-primary)]">
-                  {edu.degree}
-                </h2>
-                <p className="text-base sm:text-lg font-medium text-[var(--accent-primary)]">
-                  {edu.institution}
-                </p>
-                <p className="text-sm sm:text-base text-[var(--text-secondary)]">{edu.highlight}</p>
-              </div>
+        <div className="space-y-6">
+          {educationData.education.map((edu, index) => (
+            <PixelWindow
+              key={edu.institution}
+              title={index === 0 ? 'degree.dat' : 'school.dat'}
+              bodyClassName="p-6 sm:p-8 lg:p-10"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-8 space-y-2.5">
+                  <h2 className="font-pixel text-base sm:text-xl leading-snug text-[var(--text-primary)]">
+                    {edu.degree}
+                  </h2>
+                  <p className="text-base sm:text-lg font-medium text-[var(--accent-primary)]">
+                    {edu.institution}
+                    {edu.location ? ` · ${edu.location}` : ''}
+                  </p>
+                  {edu.highlight ? (
+                    <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+                      {edu.highlight}
+                    </p>
+                  ) : null}
+                </div>
 
-              <div className="lg:col-span-4 flex flex-row lg:flex-col flex-wrap gap-2.5 lg:items-end">
-                <PixelTag label={edu.period} />
-                <PixelTag label={`CGPA ${edu.cgpa}`} accent />
+                <div className="lg:col-span-4 flex flex-row lg:flex-col flex-wrap gap-2.5 lg:items-end">
+                  <PixelTag label={edu.period} />
+                  <PixelTag label={edu.score} accent />
+                </div>
               </div>
-            </div>
-          </PixelWindow>
-        ))}
+            </PixelWindow>
+          ))}
+        </div>
       </SectionBand>
 
       {/* Band 2: Night sky for Publications (2-column offset grid) */}

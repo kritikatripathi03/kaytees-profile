@@ -4,9 +4,10 @@ const educationItemSchema = new mongoose.Schema(
   {
     degree: { type: String, required: true },
     institution: { type: String, required: true },
+    location: { type: String },
     period: { type: String, required: true },
-    cgpa: { type: String, required: true },
-    highlight: { type: String, required: true },
+    score: { type: String, required: true },
+    highlight: { type: String },
   },
   { _id: false },
 );

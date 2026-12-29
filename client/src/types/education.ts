@@ -1,9 +1,10 @@
 export interface EducationItem {
   degree: string;
   institution: string;
+  location?: string;
   period: string;
-  cgpa: string;
-  highlight: string;
+  score: string;
+  highlight?: string;
 }
 
 export interface PublicationItem {
