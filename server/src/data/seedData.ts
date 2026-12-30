@@ -22,8 +22,8 @@ export const seedProjects = [
       'Docker',
       'GitHub Actions',
     ],
-    livePlaceholder: '[PLACEHOLDER: live]',
-    repoPlaceholder: '[PLACEHOLDER: repo]',
+    liveUrl: 'https://faeberycollections.vercel.app/',
+    repoUrl: 'https://github.com/kritikatripathi03/faebery-collections',
   },
   {
     id: 'hindi-1bit-llm',
