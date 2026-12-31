@@ -71,54 +71,59 @@ export function ProjectsPage() {
                   </ul>
                 </div>
 
-                <div
-                  className="pt-4 border-t-2 flex flex-wrap items-center gap-3"
-                  style={{ borderColor: 'rgba(255, 255, 255, 0.12)' }}
-                >
-                  {project.liveUrl ? (
-                    <PixelButton href={project.liveUrl} target="_blank" variant="primary">
-                      <ExternalLinkIcon className="w-3.5 h-3.5" />
-                      <span>Live</span>
-                    </PixelButton>
-                  ) : project.livePlaceholder ? (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <PixelButton
-                        type="button"
-                        variant="primary"
-                        disabled
-                        ariaLabel={`${project.title} live link pending`}
-                      >
+                {project.liveUrl ||
+                project.livePlaceholder ||
+                project.repoUrl ||
+                project.repoPlaceholder ? (
+                  <div
+                    className="pt-4 border-t-2 flex flex-wrap items-center gap-3"
+                    style={{ borderColor: 'rgba(255, 255, 255, 0.12)' }}
+                  >
+                    {project.liveUrl ? (
+                      <PixelButton href={project.liveUrl} target="_blank" variant="primary">
                         <ExternalLinkIcon className="w-3.5 h-3.5" />
                         <span>Live</span>
                       </PixelButton>
-                      <span className="font-pixel text-[0.58rem] text-[var(--status-warn)]">
-                        {project.livePlaceholder}
-                      </span>
-                    </div>
-                  ) : null}
+                    ) : project.livePlaceholder ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <PixelButton
+                          type="button"
+                          variant="primary"
+                          disabled
+                          ariaLabel={`${project.title} live link pending`}
+                        >
+                          <ExternalLinkIcon className="w-3.5 h-3.5" />
+                          <span>Live</span>
+                        </PixelButton>
+                        <span className="font-pixel text-[0.58rem] text-[var(--status-warn)]">
+                          {project.livePlaceholder}
+                        </span>
+                      </div>
+                    ) : null}
 
-                  {project.repoUrl ? (
-                    <PixelButton href={project.repoUrl} target="_blank" variant="secondary">
-                      <CodeIcon className="w-3.5 h-3.5" />
-                      <span>Code</span>
-                    </PixelButton>
-                  ) : project.repoPlaceholder ? (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <PixelButton
-                        type="button"
-                        variant="secondary"
-                        disabled
-                        ariaLabel={`${project.title} repository link pending`}
-                      >
+                    {project.repoUrl ? (
+                      <PixelButton href={project.repoUrl} target="_blank" variant="secondary">
                         <CodeIcon className="w-3.5 h-3.5" />
                         <span>Code</span>
                       </PixelButton>
-                      <span className="font-pixel text-[0.58rem] text-[var(--status-warn)]">
-                        {project.repoPlaceholder}
-                      </span>
-                    </div>
-                  ) : null}
-                </div>
+                    ) : project.repoPlaceholder ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <PixelButton
+                          type="button"
+                          variant="secondary"
+                          disabled
+                          ariaLabel={`${project.title} repository link pending`}
+                        >
+                          <CodeIcon className="w-3.5 h-3.5" />
+                          <span>Code</span>
+                        </PixelButton>
+                        <span className="font-pixel text-[0.58rem] text-[var(--status-warn)]">
+                          {project.repoPlaceholder}
+                        </span>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </PixelLaptop>
           </div>

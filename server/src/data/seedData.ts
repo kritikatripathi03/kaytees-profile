@@ -33,7 +33,6 @@ export const seedProjects = [
     description:
       'A Hindi-language LLM with 1-bit weight quantization, cutting memory use by 2.5x so it can run on low-resource hardware. Perplexity of 12 (100M model) and 42 (1B model).',
     tags: ['Python', 'PyTorch', 'Hugging Face Transformers [confirm]'],
-    repoPlaceholder: '[PLACEHOLDER: repo]',
   },
   {
     id: 'project-slot-3',
