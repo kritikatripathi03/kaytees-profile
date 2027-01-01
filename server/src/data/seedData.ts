@@ -35,16 +35,22 @@ export const seedProjects = [
     tags: ['Python', 'PyTorch', 'Hugging Face Transformers [confirm]'],
   },
   {
-    id: 'project-slot-3',
+    id: 'planee',
     order: 3,
-    title: '[PLACEHOLDER: Optional third project]',
-    screenLabel: 'slot_03.empty',
+    title: 'Planee',
+    screenLabel: 'planee.app',
     description:
-      '[PLACEHOLDER: Add a third live project description, tech tags, and links here—or remove this card if not needed.]',
-    tags: ['[PLACEHOLDER: tech tag]'],
-    livePlaceholder: '[PLACEHOLDER: live]',
-    repoPlaceholder: '[PLACEHOLDER: repo]',
-    isPlaceholder: true,
+      'Botanical minimal daily planner with Board (Kanban), List, and Timeline views, interactive monthly calendar, notebooks, subtasks, keyboard shortcuts, and Light/Dark/Black themes. Uses Google Sign-In and Firebase Firestore cloud sync with automatic localStorage Guest Mode fallback. CI via GitHub Actions, deployed on AWS Amplify.',
+    tags: [
+      'HTML/CSS',
+      'JavaScript',
+      'Firebase Firestore',
+      'Google Auth',
+      'AWS Amplify',
+      'GitHub Actions',
+    ],
+    liveUrl: 'https://main.d3ju1mpjuhkqin.amplifyapp.com/',
+    repoUrl: 'https://github.com/kritikatripathi03/planee',
   },
 ];
 
